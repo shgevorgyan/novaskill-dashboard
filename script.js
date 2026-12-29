@@ -170,7 +170,7 @@
       },
       { threshold: 0.2 },
     );
-    queryAll('.rv, .split, .chart, .clock').forEach((element) => observer.observe(element));
+    queryAll('.reveal, .split, .chart, .clock').forEach((element) => observer.observe(element));
   }
 
   /* ==========================================================================
@@ -186,7 +186,7 @@
   }
 
   function moveAllPills() {
-    queryAll('.seg').forEach(movePill);
+    queryAll('.segmented').forEach(movePill);
   }
 
   /* ==========================================================================
@@ -240,30 +240,30 @@
     const labelAnchors = ['start', 'middle', 'end'];
     const months = MONTHS.map(
       (month, i) => `
-        <circle class="pt" data-i="${i}" data-s="w" cx="${x(i)}" cy="${yWarm(WARM_PER_DAY[i])}" r="6" fill="#08080A" stroke="#7FA2FF" stroke-width="3"/>
-        <circle class="pt" data-i="${i}" data-s="h" cx="${x(i)}" cy="${yHot(HOT_PER_DAY[i])}" r="6" fill="#08080A" stroke="#FF5F3A" stroke-width="3"/>
-        <text class="mx" data-i="${i}" x="${x(i)}" y="${height - 12}" text-anchor="${labelAnchors[i]}" font-size="13" font-weight="600" fill="#7D7F88">${month}</text>
+        <circle class="point" data-i="${i}" data-s="w" cx="${x(i)}" cy="${yWarm(WARM_PER_DAY[i])}" r="6" fill="#08080A" stroke="#7FA2FF" stroke-width="3"/>
+        <circle class="point" data-i="${i}" data-s="h" cx="${x(i)}" cy="${yHot(HOT_PER_DAY[i])}" r="6" fill="#08080A" stroke="#FF5F3A" stroke-width="3"/>
+        <text class="month-label" data-i="${i}" x="${x(i)}" y="${height - 12}" text-anchor="${labelAnchors[i]}" font-size="13" font-weight="600" fill="#7D7F88">${month}</text>
         <rect class="hit" data-i="${i}" x="${x(i) - innerWidth / 6}" y="${top}" width="${innerWidth / 3}" height="${innerHeight + bottom}" fill="transparent"><title>${month}</title></rect>`,
     ).join('');
 
     chart.innerHTML = `
       <svg viewBox="0 0 ${width} ${height}">
         <defs>
-          <linearGradient id="aw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D74FF" stop-opacity=".45"/><stop offset="1" stop-color="#3D74FF" stop-opacity="0"/></linearGradient>
-          <linearGradient id="ah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5F3A" stop-opacity=".35"/><stop offset="1" stop-color="#FF5F3A" stop-opacity="0"/></linearGradient>
-          <filter id="gl"><feGaussianBlur stdDeviation="6"/></filter>
+          <linearGradient id="warmArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D74FF" stop-opacity=".45"/><stop offset="1" stop-color="#3D74FF" stop-opacity="0"/></linearGradient>
+          <linearGradient id="hotArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5F3A" stop-opacity=".35"/><stop offset="1" stop-color="#FF5F3A" stop-opacity="0"/></linearGradient>
+          <filter id="lineGlow"><feGaussianBlur stdDeviation="6"/></filter>
         </defs>
         ${gridLines}
         <rect id="band" x="${x(selectedMonth) - 40}" y="${top}" width="80" height="${innerHeight}" rx="20" fill="rgba(255,255,255,.05)"/>
-        <path class="area" d="${closeArea(warmPath)}" fill="url(#aw)"/>
-        <path class="area" d="${closeArea(hotPath)}" fill="url(#ah)"/>
-        <path d="${warmPath}" fill="none" stroke="#3D74FF" stroke-width="8" opacity=".5" filter="url(#gl)"/>
+        <path class="area" d="${closeArea(warmPath)}" fill="url(#warmArea)"/>
+        <path class="area" d="${closeArea(hotPath)}" fill="url(#hotArea)"/>
+        <path d="${warmPath}" fill="none" stroke="#3D74FF" stroke-width="8" opacity=".5" filter="url(#lineGlow)"/>
         <path class="draw" d="${warmPath}" fill="none" stroke="#7FA2FF" stroke-width="3.5" stroke-linecap="round"/>
         <path class="draw" d="${hotPath}" fill="none" stroke="#FF5F3A" stroke-width="3.5" stroke-linecap="round"/>
         ${months}
         <g id="tip">
-          <rect id="tipR" x="-90" y="-50" width="180" height="40" rx="20" fill="#F4F4F1"/>
-          <text id="tipT" x="0" y="-30" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#0B0B0C"></text>
+          <rect id="tipBackground" x="-90" y="-50" width="180" height="40" rx="20" fill="#F4F4F1"/>
+          <text id="tipText" x="0" y="-30" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#0B0B0C"></text>
         </g>
       </svg>`;
 
@@ -280,14 +280,14 @@
 
     byId('band').setAttribute('x', x(selectedMonth) - 40);
 
-    queryAll('.pt', chart).forEach((point) => {
+    queryAll('.point', chart).forEach((point) => {
       const selected = isSelected(point);
       const seriesColor = point.dataset.s === 'w' ? '#7FA2FF' : '#FF5F3A';
       point.setAttribute('r', selected ? 9 : 5);
       point.setAttribute('fill', selected ? seriesColor : '#08080A');
     });
 
-    queryAll('.mx', chart).forEach((label) => {
+    queryAll('.month-label', chart).forEach((label) => {
       const selected = isSelected(label);
       label.setAttribute('fill', selected ? '#F4F4F1' : '#7D7F88');
       label.setAttribute('font-weight', selected ? 800 : 600);
@@ -295,7 +295,7 @@
 
     const warm = WARM_PER_DAY[selectedMonth];
     const hot = HOT_PER_DAY[selectedMonth];
-    byId('tipT').textContent = `${warm} тёплых · ${hot} горячих`;
+    byId('tipText').textContent = `${warm} тёплых · ${hot} горячих`;
     fitSvgText(chart.querySelector('svg'));
     placeTooltip(x(selectedMonth), Math.min(yWarm(warm), yHot(hot)));
   }
@@ -303,8 +303,8 @@
   /** Sizes the tooltip to its text and keeps it clear of the axis labels. */
   function placeTooltip(targetX, targetY) {
     const tooltip = byId('tip');
-    const text = byId('tipT');
-    const background = byId('tipR');
+    const text = byId('tipText');
+    const background = byId('tipBackground');
 
     const textWidth = text.getComputedTextLength() || text.textContent.length * 7.4;
     const tooltipWidth = Math.ceil(textWidth) + 44;
@@ -343,14 +343,14 @@
     });
     movePill(byId('periodSeg'));
 
-    animateNumber(byId('kWarm'), { from: WARM_PER_DAY[previous], to: WARM_PER_DAY[month] });
-    animateNumber(byId('kHot'), { from: HOT_PER_DAY[previous], to: HOT_PER_DAY[month] });
-    animateNumber(byId('kRatio'), {
+    animateNumber(byId('warmValue'), { from: WARM_PER_DAY[previous], to: WARM_PER_DAY[month] });
+    animateNumber(byId('hotValue'), { from: HOT_PER_DAY[previous], to: HOT_PER_DAY[month] });
+    animateNumber(byId('ratioValue'), {
       from: WARM_PER_DAY[previous] / HOT_PER_DAY[previous],
       to: WARM_PER_DAY[month] / HOT_PER_DAY[month],
       format: formatDecimal,
     });
-    byId('kBadge').textContent = getGrowthLabel(month);
+    byId('growthBadge').textContent = getGrowthLabel(month);
     updateChart();
   }
 
@@ -391,7 +391,7 @@
       const isPeak = hour > PEAK_START && hour < PEAK_END;
       const [x1, y1] = pointAt(radius - 34, hour);
       const [x2, y2] = pointAt(radius - 34 - (isMajor ? 14 : 6), hour);
-      const tick = `<line class="tk${isPeak ? ' on' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,${isMajor ? 0.5 : 0.18})" stroke-width="${isMajor ? 2 : 1.5}" stroke-linecap="round"/>`;
+      const tick = `<line class="hour-tick${isPeak ? ' on' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,${isMajor ? 0.5 : 0.18})" stroke-width="${isMajor ? 2 : 1.5}" stroke-linecap="round"/>`;
       if (!isMajor) return tick;
 
       const isSide = hour === 6 || hour === 18;
@@ -406,12 +406,12 @@
 
     byId('clockSvg').innerHTML = `
       <defs>
-        <linearGradient id="ckG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3D74FF"/><stop offset="1" stop-color="#9DB8FF"/></linearGradient>
-        <radialGradient id="ckW" cx="200" cy="200" r="160" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3D74FF" stop-opacity="0"/><stop offset="1" stop-color="#3D74FF" stop-opacity=".28"/></radialGradient>
+        <linearGradient id="arcGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3D74FF"/><stop offset="1" stop-color="#9DB8FF"/></linearGradient>
+        <radialGradient id="wedgeGradient" cx="200" cy="200" r="160" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3D74FF" stop-opacity="0"/><stop offset="1" stop-color="#3D74FF" stop-opacity=".28"/></radialGradient>
       </defs>
       <circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="26"/>
-      <path class="wedge" d="M${center} ${center} L${wedgeStartX} ${wedgeStartY} A${wedgeRadius} ${wedgeRadius} 0 0 1 ${wedgeEndX} ${wedgeEndY} Z" fill="url(#ckW)"/>
-      <circle class="ev" cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="url(#ckG)" stroke-width="26" stroke-linecap="round" transform="rotate(${arcRotation} ${center} ${center})" style="--arc:${arcLength}"/>
+      <path class="wedge" d="M${center} ${center} L${wedgeStartX} ${wedgeStartY} A${wedgeRadius} ${wedgeRadius} 0 0 1 ${wedgeEndX} ${wedgeEndY} Z" fill="url(#wedgeGradient)"/>
+      <circle class="evening-arc" cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="url(#arcGradient)" stroke-width="26" stroke-linecap="round" transform="rotate(${arcRotation} ${center} ${center})" style="--arc:${arcLength}"/>
       ${hours}
       <g class="hand">
         <line x1="${handStartX}" y1="${handStartY}" x2="${handEndX}" y2="${handEndY}" stroke="#7FA2FF" stroke-width="3" stroke-linecap="round"/>
@@ -419,22 +419,22 @@
       </g>`;
 
     const [chipX, chipY] = pointAt(radius + 30, peakMiddle);
-    const chip = byId('ckChip');
+    const chip = byId('clockChip');
     chip.style.left = `${(chipX / 400) * 100}%`;
     chip.style.top = `${(chipY / 400) * 100}%`;
   }
 
   function initClock() {
     const clock = byId('clock');
-    const hint = byId('ckHint');
+    const hint = byId('clockHint');
 
     const toggleView = () => {
       const showsDayShare = clock.classList.toggle('alt');
       clock.setAttribute('aria-pressed', showsDayShare);
-      clock.querySelector('.ck-a').setAttribute('aria-hidden', showsDayShare);
-      clock.querySelector('.ck-b').setAttribute('aria-hidden', !showsDayShare);
+      clock.querySelector('.clock-contacts').setAttribute('aria-hidden', showsDayShare);
+      clock.querySelector('.clock-day').setAttribute('aria-hidden', !showsDayShare);
       hint.classList.toggle('on', showsDayShare);
-      byId('ckHintT').textContent = showsDayShare ? 'Вернуться к контактам' : 'Сколько это от суток?';
+      byId('clockHintText').textContent = showsDayShare ? 'Вернуться к контактам' : 'Сколько это от суток?';
     };
 
     drawClock();
@@ -454,7 +454,7 @@
   // px reserved above the columns for their labels (phones hide the step conversion)
   const FUNNEL_LABEL_SPACE = { phone: 48, desktop: 130 };
   const phoneLayout = matchMedia('(max-width: 640px)');
-  const funnel = byId('fun');
+  const funnel = byId('funnelChart');
   let funnelType = 'hot';
   let isFunnelVisible = false;
 
@@ -463,12 +463,12 @@
 
     const labelSpace = phoneLayout.matches ? FUNNEL_LABEL_SPACE.phone : FUNNEL_LABEL_SPACE.desktop;
 
-    funnel.className = `fun ${funnelType}`;
+    funnel.className = `funnel ${funnelType}`;
     if (!funnel.children.length) {
       funnel.innerHTML = values
         .map(
           () =>
-            '<div class="fstage"><span class="conv"></span><div class="v num">0</div><div class="col"></div></div>',
+            '<div class="funnel-stage"><span class="conv"></span><div class="v num">0</div><div class="col"></div></div>',
         )
         .join('');
     }
@@ -486,10 +486,10 @@
         : 'база';
     });
 
-    byId('fTitle').innerHTML = title;
-    byId('fNote').innerHTML = note;
-    byId('fX').textContent = conversion;
-    byId('fX').style.color = color;
+    byId('funnelTitle').innerHTML = title;
+    byId('funnelNote').innerHTML = note;
+    byId('funnelResult').textContent = conversion;
+    byId('funnelResult').style.color = color;
 
     const segment = byId('funnelSeg');
     queryAll('button', segment).forEach((button) => {
@@ -524,7 +524,7 @@
      Workload scenario
      ========================================================================== */
 
-  const slider = byId('mgr');
+  const slider = byId('managersRange');
   let previousLoad = HOURS_NEEDED / HOURS_PER_MANAGER;
 
   function getShiftStatus(managers, load, capacity) {
@@ -572,7 +572,7 @@
     }
 
     const [normX, normY] = pointAt(142, HOURS_PER_MANAGER);
-    byId('ticksG').innerHTML =
+    byId('gaugeTicks').innerHTML =
       `${ticks}<text x="${normX}" y="${normY + 2}" text-anchor="middle" font-size="11" font-weight="700" fill="#C6F432">${HOURS_PER_MANAGER} ч</text>`;
   }
 
@@ -593,9 +593,9 @@
     const needleAngle = (Math.min(load, GAUGE_MAX_HOURS) / GAUGE_MAX_HOURS) * 180 - 90;
     const { className, label, text, color, glow } = getShiftStatus(managers, load, capacity);
 
-    byId('mgrN').textContent = managers;
-    byId('capH').textContent = `${capacity} ч`;
-    animateNumber(byId('loadH'), { from: previousLoad, to: load, format: formatDecimal, duration: 500 });
+    byId('managersCount').textContent = managers;
+    byId('capacityHours').textContent = `${capacity} ч`;
+    animateNumber(byId('loadHours'), { from: previousLoad, to: load, format: formatDecimal, duration: 500 });
     previousLoad = load;
 
     byId('needle').style.transform = `rotate(${needleAngle}deg)`;
@@ -651,7 +651,14 @@
           }),
         ).join('');
 
-        return `<div class="st rv d${index} ${recommended ? 'main' : ''}">${recommended ? '<span class="tag">Рекомендуем</span>' : ''}<div class="n num" data-count="${count}">0</div><div class="t">${title}</div><div class="f">${formula}</div><div class="ppl" aria-hidden="true">${people}</div></div>`;
+        return `
+          <div class="staff-card reveal d${index} ${recommended ? 'main' : ''}">
+            ${recommended ? '<span class="tag">Рекомендуем</span>' : ''}
+            <div class="n num" data-count="${count}">0</div>
+            <div class="t">${title}</div>
+            <div class="f">${formula}</div>
+            <div class="staff-people" aria-hidden="true">${people}</div>
+          </div>`;
       },
     ).join('');
   }
@@ -661,7 +668,7 @@
      ========================================================================== */
 
   function initDialog() {
-    const dialog = byId('rec');
+    const dialog = byId('recommendation');
     const page = queryAll('main, header, footer');
     let previouslyFocused = null;
 

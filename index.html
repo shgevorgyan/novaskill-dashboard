@@ -1,264 +1,549 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaSkill · Свой отдел продаж: решение</title>
-<meta name="claude:search" content="Интерактивный лендинг-отчёт для коммерческого директора вымышленной EdTech-компании: стоит ли переходить от аутсорсингового отдела продаж к своему. Тёмная анимированная история со счётчиками, рисующимися графиками, круговыми часами потока, переключателями месяца и воронки, слайдером менеджеров в смене и окном рекомендации.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2308080A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23C6F432%27/%3E%3C/svg%3E">
-<meta property="og:title" content="NovaSkill · Свой отдел продаж: решение">
-<meta property="og:description" content="Переходить ли на собственный отдел продаж и какой штат нужен: интерактивный отчёт.">
-<meta name="theme-color" content="#08080A">
-<meta name="description" content="Интерактивный отчёт: стоит ли NovaSkill переходить на собственный отдел продаж и какой штат нужен.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script>
-  // Always open at the top: ignore the saved scroll position and any #section left in the link.
-  // Runs before the page is drawn, so there is no visible jump.
-  history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-</script>
-<script src="script.js" defer></script>
-</head>
-<body>
-<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NovaSkill · Свой отдел продаж: решение</title>
+    <meta
+      name="description"
+      content="Интерактивный отчёт: стоит ли NovaSkill переходить на собственный отдел продаж и какой штат нужен."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2308080A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23C6F432%27/%3E%3C/svg%3E"
+    />
+    <meta property="og:title" content="NovaSkill · Свой отдел продаж: решение" />
+    <meta
+      property="og:description"
+      content="Переходить ли на собственный отдел продаж и какой штат нужен: интерактивный отчёт."
+    />
+    <meta name="theme-color" content="#08080A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Always open at the top: ignore the saved scroll position and any #section left in the link.
+      // Runs before the page is drawn, so there is no visible jump.
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    </script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <div class="logo"><i></i>NovaSkill</div>
-    <nav class="dots" aria-label="Разделы">
-      <a href="#top" aria-label="Решение"><span></span></a>
-      <a href="#flow" aria-label="Поток"><span></span></a>
-      <a href="#speed" aria-label="Скорость"><span></span></a>
-      <a href="#funnel" aria-label="Воронка"><span></span></a>
-      <a href="#scenario" aria-label="Сценарий"><span></span></a>
-      <a href="#staff" aria-label="Штат"><span></span></a>
-    </nav>
-    <button class="btn sm lime" data-rec aria-haspopup="dialog" aria-label="Показать рекомендацию">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Рекомендация</span>
-    </button>
-  </div>
-</header>
-
-<main>
-  <!-- 1. Решение -->
-  <section class="hero wrap" id="top">
-    <div class="verdict-chip rv"><i>✓</i>Решение для коммерческого директора · июнь–август 2026</div>
-    <h1 class="split" id="heroTitle">Свой отдел продаж: <span class="lime-t">да.</span> <span class="stroke">12 человек,</span> смены под вечер</h1>
-    <div class="hero-row">
-      <p class="lead rv d2">Людей у подрядчика уже достаточно. Проблема в скорости: вечерние лиды ждут ответа до утра, а горячие заявки остывают.</p>
-      <div class="hero-acts rv d3">
-        <button class="btn lime" data-rec aria-haspopup="dialog">Показать рекомендацию</button>
-        <a class="btn ghost" href="#flow">Смотреть данные ↓</a>
-      </div>
-    </div>
-    <div class="hero-stats">
-      <div class="hs rv d1"><div class="v num"><span data-count="8" data-suffix=" ч 40 мин">0</span></div><div class="l">медиана первого ответа сейчас</div></div>
-      <div class="hs rv d2"><div class="v num blue"><span data-count="64" data-suffix="%">0</span></div><div class="l">контактов приходят с 18:30 до 22:30</div></div>
-      <div class="hs rv d3"><div class="v num coral">×<span data-count="6">0</span></div><div class="l">горячие заявки оплачивают чаще тёплых: 43% против 7%</div></div>
-    </div>
-    <div class="scroll-cue rv d4"><span></span>Листайте вниз</div>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div class="track">
-    <span>Поток +91% за 2 месяца</span><span>6% лидов получают ответ за 15 минут</span><span>65% сообщений — сначала только бот</span><span>Пик запуска — 690 контактов</span><span>48 часов работы в день</span>
-    <span>Поток +91% за 2 месяца</span><span>6% лидов получают ответ за 15 минут</span><span>65% сообщений — сначала только бот</span><span>Пик запуска — 690 контактов</span><span>48 часов работы в день</span>
-  </div></div>
-
-  <!-- 2. Поток -->
-  <section class="sec" id="flow">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rv"><div class="eyebrow"><b>01</b>Поток обращений</div><h2>Поток растёт<br>каждый месяц</h2></div>
-        <div class="seg rv d1" id="periodSeg" role="group" aria-label="Период">
-          <span class="pill" aria-hidden="true"></span>
-          <button data-p="0" aria-pressed="false">Июнь</button><button data-p="1" aria-pressed="false">Июль</button><button data-p="2" aria-pressed="true">Август</button>
-        </div>
-      </div>
-      <div class="flow">
-        <div class="flow-num rv" aria-live="polite">
-          <div class="big num" id="kWarm">176</div>
-          <div class="cap">новых тёплых контактов в день</div>
-          <div class="badge" id="kBadge">↑ +91% к июню</div>
-          <div class="sub-row">
-            <div><div class="v num coral" id="kHot">18</div><div class="l">горячих заявок в день</div></div>
-            <div><div class="v num" id="kRatio">9,8</div><div class="l">контактов на 1 горячую</div></div>
-          </div>
-        </div>
-        <div class="rv d1">
-          <div class="chart" id="chart" role="img" aria-label="Линейный график: тёплые контакты 92, 127, 176 и горячие заявки 9, 14, 18 в день, июнь–август"></div>
-          <div class="legend"><span><i class="key-warm"></i>Тёплые, левая шкала</span><span><i class="key-hot"></i>Горячие, правая шкала</span><span class="hint">Месяц можно выбрать прямо на графике</span></div>
-        </div>
-      </div>
-      <div class="peaks">
-        <div class="peak rv" style="--w:61%"><span class="tag">запуск</span><div class="v num" data-count="420">0</div><div class="l">новых контактов в среднем в день живого запуска</div><div class="meter"><b></b></div></div>
-        <div class="peak rv d1" style="--w:100%"><span class="tag">максимум</span><div class="v num coral" data-count="690">0</div><div class="l">контактов в пиковый день, это в 3,9 раза больше обычного августа</div><div class="meter"><b></b></div></div>
-        <div class="peak rv d2" style="--w:100%"><span class="tag">2 дня</span><div class="v num" data-count="86">0</div><div class="l">горячих заявок за пиковый день. Обычно пик длится 2 дня</div><div class="meter"><b class="fill-blue"></b></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Когда и скорость -->
-  <section class="sec" id="speed">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rv"><div class="eyebrow"><b>02</b>Когда приходит поток и как быстро отвечаем</div><h2>Лиды приходят вечером,<br><span class="coral">а ответ — утром</span></h2></div>
-      </div>
-      <div class="time">
-        <div class="clock-wrap rv">
-        <div class="clock" id="clock" role="button" tabindex="0" aria-pressed="false" aria-label="Часы: переключить между долей контактов и долей суток">
-          <svg viewBox="0 0 400 400" aria-hidden="true" id="clockSvg"></svg>
-          <span class="ck-chip" id="ckChip">18:30–22:30</span>
-          <div class="center"><div class="ck-a"><div class="v num blue"><span data-count="64">0</span>%</div><div class="l">контактов<br>с 18:30 до 22:30</div></div><div class="ck-b" aria-hidden="true"><div class="v num">4<small> ч</small></div><div class="l">из 24 часов —<br>всего 17% суток</div></div></div>
-        </div>
-        <button class="ck-hint" id="ckHint" type="button"><span class="ck-ic" aria-hidden="true">↻</span><span id="ckHintT">Сколько это от суток?</span></button>
-        </div>
-        <div class="speed rv d1" id="speedBox">
-          <div class="big num">8<small> ч </small>40<small> мин</small></div>
-          <div class="cap">медиана первого касания. Отдел работает 7 дней в неделю, но вечерний лид часто ждёт человека до следующего дня.</div>
-          <div class="bars">
-            <div class="bar-row"><div class="t"><span>Получают ответ за 15 минут</span><b>6%</b></div><div class="tr"><i style="--w:6%"></i></div></div>
-            <div class="bar-row"><div class="t"><span>Получают ответ за 3 рабочих часа</span><b>34%</b></div><div class="tr"><i style="--w:34%"></i></div></div>
-            <div class="bar-row"><div class="t"><span>Сначала отвечает только автоматика</span><b>65%</b></div><div class="tr"><i style="--w:65%"></i></div></div>
-          </div>
-          <p class="note">Круг показывает сутки: синяя дуга — окно 18:30–22:30. За 4 часа (17% суток) приходит 64% контактов, а медиана первого ответа — 8 ч 40 мин.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Воронка -->
-  <section class="sec" id="funnel">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rv"><div class="eyebrow"><b>03</b>Воронка из 100 обращений</div><h2 id="fTitle">Горячие платят<br><span class="coral">43 из 100</span></h2></div>
-        <div class="seg rv d1" id="funnelSeg" role="group" aria-label="Тип обращений">
-          <span class="pill" aria-hidden="true"></span>
-          <button data-f="warm" aria-pressed="false">Тёплые контакты</button><button data-f="hot" aria-pressed="true">Горячие заявки</button>
-        </div>
-      </div>
-      <div class="fun hot" id="fun" aria-live="polite"></div>
-      <div class="fnames"><div>Обращения</div><div>Начали диалог</div><div>Оформили заказ или внесли деньги</div><div>Полностью оплатили за 14 дней</div></div>
-      <div class="compare rv">
-        <div class="x num" id="fX">43%</div>
-        <p id="fNote"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Сценарий -->
-  <section class="sec" id="scenario">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rv"><div class="eyebrow"><b>04</b>Сценарий загрузки</div><h2>Загрузка команды:<br>сколько нужно в смене?</h2><div class="tokens"><span><b>48 ч</b> работы в день</span><span><b>7 ч</b> на менеджера</span></div></div>
-      </div>
-      <div class="now rv">
-        <div class="now-head"><h3>Сейчас у подрядчика</h3><span>на 1 менеджера в день</span></div>
-        <div class="now-grid">
-          <div><div class="v num">12</div><div class="l">в штате</div></div>
-          <div><div class="v num">9,2</div><div class="l">в смене</div></div>
-          <div><div class="v num">96</div><div class="l">попыток звонка</div></div>
-          <div><div class="v num">118</div><div class="l">сообщений</div></div>
-          <div><div class="v num">128<small>мин</small></div><div class="l">на линии</div></div>
-          <div><div class="v num">6,2<small>ч</small></div><div class="l">активности</div></div>
-        </div>
-        <div class="cmp" id="cmp">
-          <div class="cmp-row"><span class="cmp-l">Активность команды<small>9,2 × 6,2 ч</small></span><div class="cmp-t"><i style="--w:100%"></i></div><b class="num">57 ч</b></div>
-          <div class="cmp-row need"><span class="cmp-l">Нужно потоку<small>48 ч в день</small></span><div class="cmp-t"><i style="--w:84%"></i></div><b class="num">48 ч</b></div>
-          <div class="cmp-verdict"><span class="lime-t">Людей хватает.</span> Не хватает скорости: ответ 8&nbsp;ч&nbsp;40&nbsp;мин</div>
-        </div>
-      </div>
-      <div class="scen">
-        <div class="rv">
-          <label for="mgr" class="eyebrow">Менеджеров в смене</label>
-          <div class="counter">
-            <button class="step" id="minus" aria-label="Уменьшить на одного">−</button>
-            <strong class="num" id="mgrN" aria-live="polite">7</strong>
-            <button class="step" id="plus" aria-label="Увеличить на одного">+</button>
-          </div>
-          <input type="range" id="mgr" min="3" max="14" step="1" value="7">
-          <div class="ticks"><span>3</span><span>14</span></div>
-          <div class="presets" role="group" aria-label="Быстрые сценарии">
-            <button data-n="5">Урезанная смена · 5</button><button data-n="7">Расчётная · 7</button><button data-n="9">Как у подрядчика · ≈9</button>
-          </div>
-          <div class="crew" id="crew" aria-hidden="true"></div>
-        </div>
-        <div class="meter-card rv d1" id="meterCard">
-          <svg class="gauge" viewBox="0 0 300 170" aria-hidden="true">
-            <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#FFB020"/><stop offset=".42" stop-color="#C6F432"/><stop offset=".5" stop-color="#C6F432"/><stop offset=".62" stop-color="#FF5F3A"/><stop offset="1" stop-color="#FF5F3A"/></linearGradient></defs>
-            <path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="22" stroke-linecap="round"/>
-            <path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="url(#gg)" stroke-width="22" stroke-linecap="round" opacity=".9"/>
-            <g id="ticksG"></g>
-            <g class="needle" id="needle"><line x1="150" y1="150" x2="150" y2="48" stroke="#F4F4F1" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#F4F4F1"/></g>
+    <header class="nav" id="nav">
+      <div class="wrap">
+        <div class="logo"><i></i>NovaSkill</div>
+        <nav class="dots" aria-label="Разделы">
+          <a href="#top" aria-label="Решение"><span></span></a>
+          <a href="#flow" aria-label="Поток"><span></span></a>
+          <a href="#speed" aria-label="Скорость"><span></span></a>
+          <a href="#funnel" aria-label="Воронка"><span></span></a>
+          <a href="#scenario" aria-label="Сценарий"><span></span></a>
+          <a href="#staff" aria-label="Штат"><span></span></a>
+        </nav>
+        <button
+          type="button"
+          class="btn sm lime"
+          data-rec
+          aria-haspopup="dialog"
+          aria-label="Показать рекомендацию"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"
+            />
           </svg>
-          <div class="load num"><span id="loadH">6,9</span> <small>ч</small></div>
-          <div class="load-cap">нагрузка на одного менеджера за смену · норма 7 ч</div>
-          <div class="status bal" id="status" aria-live="polite">Баланс</div>
-          <p class="status-text" id="statusText"></p>
-          <div class="caps"><div><span>Нужно в день</span><strong class="num">48 ч</strong></div><div><span>Даёт смена</span><strong class="num" id="capH">49 ч</strong></div></div>
+          <span>Рекомендация</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Решение -->
+      <section class="hero wrap" id="top">
+        <div class="verdict-chip reveal"><i>✓</i>Решение для коммерческого директора · июнь–август 2026</div>
+        <h1 class="split">
+          Свой отдел продаж: <span class="lime-t">да.</span> <span class="stroke">12 человек,</span> смены под
+          вечер
+        </h1>
+        <div class="hero-row">
+          <p class="lead reveal d2">
+            Людей у подрядчика уже достаточно. Проблема в скорости: вечерние лиды ждут ответа до утра, а
+            горячие заявки остывают.
+          </p>
+          <div class="hero-actions reveal d3">
+            <button type="button" class="btn lime" data-rec aria-haspopup="dialog">
+              Показать рекомендацию
+            </button>
+            <a class="btn ghost" href="#flow">Смотреть данные ↓</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat reveal d1">
+            <div class="v num"><span data-count="8" data-suffix=" ч 40 мин">0</span></div>
+            <div class="l">медиана первого ответа сейчас</div>
+          </div>
+          <div class="hero-stat reveal d2">
+            <div class="v num blue"><span data-count="64" data-suffix="%">0</span></div>
+            <div class="l">контактов приходят с 18:30 до 22:30</div>
+          </div>
+          <div class="hero-stat reveal d3">
+            <div class="v num coral">×<span data-count="6">0</span></div>
+            <div class="l">горячие заявки оплачивают чаще тёплых: 43% против 7%</div>
+          </div>
+        </div>
+        <div class="scroll-cue reveal d4"><span></span>Листайте вниз</div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          <span>Поток +91% за 2 месяца</span><span>6% лидов получают ответ за 15 минут</span>
+          <span>65% сообщений — сначала только бот</span><span>Пик запуска — 690 контактов</span>
+          <span>48 часов работы в день</span> <span>Поток +91% за 2 месяца</span>
+          <span>6% лидов получают ответ за 15 минут</span><span>65% сообщений — сначала только бот</span>
+          <span>Пик запуска — 690 контактов</span><span>48 часов работы в день</span>
+        </div>
+      </div>
+
+      <!-- 2. Поток -->
+      <section class="section" id="flow">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="reveal">
+              <div class="eyebrow"><b>01</b>Поток обращений</div>
+              <h2>Поток растёт<br />каждый месяц</h2>
+            </div>
+            <div class="segmented reveal d1" id="periodSeg" role="group" aria-label="Период">
+              <span class="pill" aria-hidden="true"></span>
+              <button type="button" data-p="0" aria-pressed="false">Июнь</button>
+              <button type="button" data-p="1" aria-pressed="false">Июль</button>
+              <button type="button" data-p="2" aria-pressed="true">Август</button>
+            </div>
+          </div>
+          <div class="flow">
+            <div class="flow-num reveal" aria-live="polite">
+              <div class="big num" id="warmValue">176</div>
+              <div class="cap">новых тёплых контактов в день</div>
+              <div class="badge" id="growthBadge">↑ +91% к июню</div>
+              <div class="sub-row">
+                <div>
+                  <div class="v num coral" id="hotValue">18</div>
+                  <div class="l">горячих заявок в день</div>
+                </div>
+                <div>
+                  <div class="v num" id="ratioValue">9,8</div>
+                  <div class="l">контактов на 1 горячую</div>
+                </div>
+              </div>
+            </div>
+            <div class="reveal d1">
+              <div
+                class="chart"
+                id="chart"
+                role="img"
+                aria-label="Линейный график: тёплые контакты 92, 127, 176 и горячие заявки 9, 14, 18 в день, июнь–август"
+              ></div>
+              <div class="legend">
+                <span><i class="key-warm"></i>Тёплые, левая шкала</span>
+                <span><i class="key-hot"></i>Горячие, правая шкала</span>
+                <span class="hint">Месяц можно выбрать прямо на графике</span>
+              </div>
+            </div>
+          </div>
+          <div class="peaks">
+            <div class="peak reveal" style="--w: 61%">
+              <span class="tag">запуск</span>
+              <div class="v num" data-count="420">0</div>
+              <div class="l">новых контактов в среднем в день живого запуска</div>
+              <div class="meter"><b></b></div>
+            </div>
+            <div class="peak reveal d1" style="--w: 100%">
+              <span class="tag">максимум</span>
+              <div class="v num coral" data-count="690">0</div>
+              <div class="l">контактов в пиковый день, это в 3,9 раза больше обычного августа</div>
+              <div class="meter"><b></b></div>
+            </div>
+            <div class="peak reveal d2" style="--w: 100%">
+              <span class="tag">2 дня</span>
+              <div class="v num" data-count="86">0</div>
+              <div class="l">горячих заявок за пиковый день. Обычно пик длится 2 дня</div>
+              <div class="meter"><b class="fill-blue"></b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Когда и скорость -->
+      <section class="section" id="speed">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="reveal">
+              <div class="eyebrow"><b>02</b>Когда приходит поток и как быстро отвечаем</div>
+              <h2>Лиды приходят вечером,<br /><span class="coral">а ответ — утром</span></h2>
+            </div>
+          </div>
+          <div class="time">
+            <div class="clock-wrap reveal">
+              <div
+                class="clock"
+                id="clock"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Часы: переключить между долей контактов и долей суток"
+              >
+                <svg viewBox="0 0 400 400" aria-hidden="true" id="clockSvg"></svg>
+                <span class="clock-chip" id="clockChip">18:30–22:30</span>
+                <div class="center">
+                  <div class="clock-contacts">
+                    <div class="v num blue"><span data-count="64">0</span>%</div>
+                    <div class="l">контактов<br />с 18:30 до 22:30</div>
+                  </div>
+                  <div class="clock-day" aria-hidden="true">
+                    <div class="v num">4<small> ч</small></div>
+                    <div class="l">из 24 часов —<br />всего 17% суток</div>
+                  </div>
+                </div>
+              </div>
+              <button class="clock-hint" id="clockHint" type="button">
+                <span class="clock-hint-icon" aria-hidden="true">↻</span>
+                <span id="clockHintText">Сколько это от суток?</span>
+              </button>
+            </div>
+            <div class="speed reveal d1">
+              <div class="big num">8<small> ч </small>40<small> мин</small></div>
+              <div class="cap">
+                медиана первого касания. Отдел работает 7 дней в неделю, но вечерний лид часто ждёт человека
+                до следующего дня.
+              </div>
+              <div class="bars">
+                <div class="bar-row">
+                  <div class="t"><span>Получают ответ за 15 минут</span><b>6%</b></div>
+                  <div class="tr"><i style="--w: 6%"></i></div>
+                </div>
+                <div class="bar-row">
+                  <div class="t"><span>Получают ответ за 3 рабочих часа</span><b>34%</b></div>
+                  <div class="tr"><i style="--w: 34%"></i></div>
+                </div>
+                <div class="bar-row">
+                  <div class="t"><span>Сначала отвечает только автоматика</span><b>65%</b></div>
+                  <div class="tr"><i style="--w: 65%"></i></div>
+                </div>
+              </div>
+              <p class="note">
+                Круг показывает сутки: синяя дуга — окно 18:30–22:30. За 4 часа (17% суток) приходит 64%
+                контактов, а медиана первого ответа — 8 ч 40 мин.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Воронка -->
+      <section class="section" id="funnel">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="reveal">
+              <div class="eyebrow"><b>03</b>Воронка из 100 обращений</div>
+              <h2 id="funnelTitle">Горячие платят<br /><span class="coral">43 из 100</span></h2>
+            </div>
+            <div class="segmented reveal d1" id="funnelSeg" role="group" aria-label="Тип обращений">
+              <span class="pill" aria-hidden="true"></span>
+              <button type="button" data-f="warm" aria-pressed="false">Тёплые контакты</button>
+              <button type="button" data-f="hot" aria-pressed="true">Горячие заявки</button>
+            </div>
+          </div>
+          <div class="funnel hot" id="funnelChart" aria-live="polite"></div>
+          <div class="funnel-labels">
+            <div>Обращения</div>
+            <div>Начали диалог</div>
+            <div>Оформили заказ или внесли деньги</div>
+            <div>Полностью оплатили за 14 дней</div>
+          </div>
+          <div class="compare reveal">
+            <div class="x num" id="funnelResult">43%</div>
+            <p id="funnelNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Сценарий -->
+      <section class="section" id="scenario">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="reveal">
+              <div class="eyebrow"><b>04</b>Сценарий загрузки</div>
+              <h2>Загрузка команды:<br />сколько нужно в смене?</h2>
+              <div class="tokens">
+                <span><b>48 ч</b> работы в день</span><span><b>7 ч</b> на менеджера</span>
+              </div>
+            </div>
+          </div>
+          <div class="now reveal">
+            <div class="now-head">
+              <h3>Сейчас у подрядчика</h3>
+              <span>на 1 менеджера в день</span>
+            </div>
+            <div class="now-grid">
+              <div>
+                <div class="v num">12</div>
+                <div class="l">в штате</div>
+              </div>
+              <div>
+                <div class="v num">9,2</div>
+                <div class="l">в смене</div>
+              </div>
+              <div>
+                <div class="v num">96</div>
+                <div class="l">попыток звонка</div>
+              </div>
+              <div>
+                <div class="v num">118</div>
+                <div class="l">сообщений</div>
+              </div>
+              <div>
+                <div class="v num">128<small>мин</small></div>
+                <div class="l">на линии</div>
+              </div>
+              <div>
+                <div class="v num">6,2<small>ч</small></div>
+                <div class="l">активности</div>
+              </div>
+            </div>
+            <div class="capacity" id="cmp">
+              <div class="capacity-row">
+                <span class="capacity-label">Активность команды<small>9,2 × 6,2 ч</small></span>
+                <div class="capacity-track"><i style="--w: 100%"></i></div>
+                <b class="num">57 ч</b>
+              </div>
+              <div class="capacity-row need">
+                <span class="capacity-label">Нужно потоку<small>48 ч в день</small></span>
+                <div class="capacity-track"><i style="--w: 84%"></i></div>
+                <b class="num">48 ч</b>
+              </div>
+              <div class="capacity-verdict">
+                <span class="lime-t">Людей хватает.</span> Не хватает скорости: ответ
+                8&nbsp;ч&nbsp;40&nbsp;мин
+              </div>
+            </div>
+          </div>
+          <div class="scenario">
+            <div class="reveal">
+              <label for="managersRange" class="eyebrow">Менеджеров в смене</label>
+              <div class="counter">
+                <button type="button" class="step" id="minus" aria-label="Уменьшить на одного">−</button>
+                <strong class="num" id="managersCount" aria-live="polite">7</strong>
+                <button type="button" class="step" id="plus" aria-label="Увеличить на одного">+</button>
+              </div>
+              <input type="range" id="managersRange" min="3" max="14" step="1" value="7" />
+              <div class="ticks"><span>3</span><span>14</span></div>
+              <div class="presets" role="group" aria-label="Быстрые сценарии">
+                <button type="button" data-n="5">Урезанная смена · 5</button>
+                <button type="button" data-n="7">Расчётная · 7</button>
+                <button type="button" data-n="9">Как у подрядчика · ≈9</button>
+              </div>
+              <div class="crew" id="crew" aria-hidden="true"></div>
+            </div>
+            <div class="meter-card reveal d1" id="meterCard">
+              <svg class="gauge" viewBox="0 0 300 170" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gaugeGradient" x1="0" x2="1">
+                    <stop offset="0" stop-color="#FFB020" />
+                    <stop offset=".42" stop-color="#C6F432" />
+                    <stop offset=".5" stop-color="#C6F432" />
+                    <stop offset=".62" stop-color="#FF5F3A" />
+                    <stop offset="1" stop-color="#FF5F3A" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M30 150 A120 120 0 0 1 270 150"
+                  fill="none"
+                  stroke="rgba(255,255,255,.08)"
+                  stroke-width="22"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M30 150 A120 120 0 0 1 270 150"
+                  fill="none"
+                  stroke="url(#gaugeGradient)"
+                  stroke-width="22"
+                  stroke-linecap="round"
+                  opacity=".9"
+                />
+                <g id="gaugeTicks"></g>
+                <g class="needle" id="needle">
+                  <line
+                    x1="150"
+                    y1="150"
+                    x2="150"
+                    y2="48"
+                    stroke="#F4F4F1"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="150" cy="150" r="10" fill="#F4F4F1" />
+                </g>
+              </svg>
+              <div class="load num"><span id="loadHours">6,9</span> <small>ч</small></div>
+              <div class="load-cap">нагрузка на одного менеджера за смену · норма 7 ч</div>
+              <div class="status bal" id="status" aria-live="polite">Баланс</div>
+              <p class="status-text" id="statusText"></p>
+              <div class="caps">
+                <div><span>Нужно в день</span><strong class="num">48 ч</strong></div>
+                <div><span>Даёт смена</span><strong class="num" id="capacityHours">49 ч</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Штат -->
+      <section class="section" id="staff">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="reveal">
+              <div class="eyebrow"><b>05</b>Расчёт собственного штата</div>
+              <h2>Считаем штат</h2>
+            </div>
+          </div>
+          <div
+            class="formula reveal"
+            role="img"
+            aria-label="48 часов разделить на 7 часов равно 6,9, это 7 менеджеров в смене"
+          >
+            <div>48<small>часов работы в день</small></div>
+            <span class="op">÷</span>
+            <div>7<small>часов на менеджера</small></div>
+            <span class="op">=</span>
+            <div>6,9<small>человека</small></div>
+            <span class="op">→</span>
+            <div class="res">7<small>в каждой смене</small></div>
+          </div>
+          <div class="staff" id="staffCards"></div>
+          <div class="aside reveal">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M13 2 3 14h9l-1 8 10-12h-9z" />
+            </svg>
+            <div>
+              Пики запусков (до 690 контактов, 2 дня) не закрываем штатом: держать под них людей весь месяц
+              невыгодно. На эти дни оставляем подрядчика или временное усиление, а горячие заявки берём в
+              первую очередь.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Итог -->
+      <section class="final">
+        <div class="wrap">
+          <div class="eyebrow reveal"><b>06</b>Итог</div>
+          <h2 class="split">Те же 12 человек, но горячим заявкам — ответ за 15 минут</h2>
+          <p class="reveal d1">
+            У подрядчика 12 менеджеров и 9,2 в смене при потребности около 7. Своя команда со сменами под
+            вечер закроет поток без роста численности.
+          </p>
+          <button type="button" class="btn lime reveal d2" data-rec aria-haspopup="dialog">
+            Показать рекомендацию
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Тестовое задание LENIVINS.AI · все данные вымышлены</span><span>Шушаник Геворгян</span>
+      </div>
+    </footer>
+
+    <div
+      class="modal"
+      id="recommendation"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="recTitle"
+      aria-hidden="true"
+    >
+      <div class="sheet">
+        <div class="sheet-head">
+          <div class="verdict-chip"><i>✓</i>Рекомендация</div>
+          <button class="close" type="button" data-close aria-label="Закрыть">×</button>
+        </div>
+        <div class="sheet-body" tabindex="0" role="group" aria-labelledby="recTitle">
+          <h3 id="recTitle">Переходить на свой отдел поэтапно, за&nbsp;2&nbsp;месяца</h3>
+          <div class="rec-cards">
+            <div class="rec-card lime">
+              <div class="rec-value num">12</div>
+              <b>менеджеров в штате</b>
+              <span
+                >10 по графику 5/2 и 2 в резерве на отпуска, больничные и рост потока. В каждой смене 7
+                человек.</span
+              >
+            </div>
+            <div class="rec-card">
+              <div class="rec-value num blue">18:30<small>–22:30</small></div>
+              <b>Смены под вечерний поток</b>
+              <span>Основная смена полностью покрывает окно, где приходит 64% контактов.</span>
+            </div>
+            <div class="rec-card">
+              <div class="rec-value num coral">15<small>мин</small> · 3<small>ч</small></div>
+              <b>Стандарт скорости ответа</b>
+              <span
+                >Горячая заявка получает ответ человека за 15 минут, тёплый контакт за 3 часа. Сейчас за 15
+                минут отвечают 6%&nbsp;лидов, за 3 рабочих часа — 34%.</span
+              >
+            </div>
+          </div>
+          <div class="roadmap">
+            <div class="roadmap-step">
+              <div class="roadmap-head"><i>М1</i><b>Месяц 1: пилот на горячих заявках</b></div>
+              <span
+                >Своя команда ведёт горячие заявки, подрядчик пока ведёт тёплые. Сравниваем полную оплату за
+                14 дней.</span
+              >
+            </div>
+            <div class="roadmap-step">
+              <div class="roadmap-head"><i>М2</i><b>Месяц 2: весь поток</b></div>
+              <span
+                >Своя команда берёт весь поток. Подрядчик остаётся только на 2‑дневные пики запусков.</span
+              >
+            </div>
+          </div>
+          <div class="why">
+            <b>Почему:</b> горячие заявки оплачивают в 43% случаев против 7% у тёплых, поэтому скорость ответа
+            напрямую влияет на выручку. Поток вырос на 91% за 2 месяца, а своя команда со сменами под вечер
+            закроет его без увеличения числа людей.
+          </div>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn lime" data-close>Понятно</button>
+          <a class="btn ghost" href="#staff" data-close>К расчёту штата</a>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- 6. Штат -->
-  <section class="sec" id="staff">
-    <div class="wrap">
-      <div class="sec-head"><div class="rv"><div class="eyebrow"><b>05</b>Расчёт собственного штата</div><h2>Считаем штат</h2></div></div>
-      <div class="formula rv" role="img" aria-label="48 часов разделить на 7 часов равно 6,9, это 7 менеджеров в смене">
-        <div>48<small>часов работы в день</small></div><span class="op">÷</span>
-        <div>7<small>часов на менеджера</small></div><span class="op">=</span>
-        <div>6,9<small>человека</small></div><span class="op">→</span>
-        <div class="res">7<small>в каждой смене</small></div>
-      </div>
-      <div class="staff" id="staffCards"></div>
-      <div class="aside rv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
-        <div>Пики запусков (до 690 контактов, 2 дня) не закрываем штатом: держать под них людей весь месяц невыгодно. На эти дни оставляем подрядчика или временное усиление, а горячие заявки берём в первую очередь.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Итог -->
-  <section class="final">
-    <div class="wrap">
-      <div class="eyebrow rv"><b>06</b>Итог</div>
-      <h2 class="split" id="finalTitle">Те же 12 человек, но горячим заявкам — ответ за 15 минут</h2>
-      <p class="rv d1">У подрядчика 12 менеджеров и 9,2 в смене при потребности около 7. Своя команда со сменами под вечер закроет поток без роста численности.</p>
-      <button class="btn lime rv d2" data-rec aria-haspopup="dialog">Показать рекомендацию</button>
-    </div>
-  </section>
-</main>
-
-<footer><div class="wrap"><span>Тестовое задание LENIVINS.AI · все данные вымышлены</span><span>Шушаник Геворгян</span></div></footer>
-
-<div class="modal" id="rec" role="dialog" aria-modal="true" aria-labelledby="recTitle" aria-hidden="true">
-  <div class="sheet">
-    <div class="sheet-head">
-      <div class="verdict-chip"><i>✓</i>Рекомендация</div>
-      <button class="close" type="button" data-close aria-label="Закрыть">×</button>
-    </div>
-    <div class="sheet-body" tabindex="0" role="group" aria-labelledby="recTitle">
-    <h3 id="recTitle">Переходить на свой отдел поэтапно, за&nbsp;2&nbsp;месяца</h3>
-    <div class="rk">
-      <div class="rk-c lime"><div class="rk-v num">12</div><b>менеджеров в штате</b><span>10 по графику 5/2 и 2 в резерве на отпуска, больничные и рост потока. В каждой смене 7 человек.</span></div>
-      <div class="rk-c"><div class="rk-v num blue">18:30<small>–22:30</small></div><b>Смены под вечерний поток</b><span>Основная смена полностью покрывает окно, где приходит 64% контактов.</span></div>
-      <div class="rk-c"><div class="rk-v num coral">15<small>мин</small> · 3<small>ч</small></div><b>Стандарт скорости ответа</b><span>Горячая заявка получает ответ человека за 15 минут, тёплый контакт за 3 часа. Сейчас за 15 минут отвечают 6%&nbsp;лидов, за 3 рабочих часа — 34%.</span></div>
-    </div>
-    <div class="road">
-      <div class="road-s"><div class="road-h"><i>М1</i><b>Месяц 1: пилот на горячих заявках</b></div><span>Своя команда ведёт горячие заявки, подрядчик пока ведёт тёплые. Сравниваем полную оплату за 14 дней.</span></div>
-      <div class="road-s"><div class="road-h"><i>М2</i><b>Месяц 2: весь поток</b></div><span>Своя команда берёт весь поток. Подрядчик остаётся только на 2‑дневные пики запусков.</span></div>
-    </div>
-    <div class="why"><b>Почему:</b> горячие заявки оплачивают в 43% случаев против 7% у тёплых, поэтому скорость ответа напрямую влияет на выручку. Поток вырос на 91% за 2 месяца, а своя команда со сменами под вечер закроет его без увеличения числа людей.</div>
-    </div>
-    <div class="sheet-acts"><button class="btn lime" data-close>Понятно</button><a class="btn ghost" href="#staff" data-close>К расчёту штата</a></div>
-  </div>
-</div>
-
-</body>
+  </body>
 </html>
