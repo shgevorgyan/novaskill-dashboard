@@ -1578,15 +1578,16 @@ input[type='range']::-moz-range-thumb {
   font-size: 14px;
 }
 .staff-card .staff-people {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 22px)); /* up to 12 people, always in one row */
+  gap: 4px;
   margin-top: auto;
   padding-top: 24px;
 }
 .staff-card .staff-people svg {
-  width: 22px;
-  height: 22px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   color: var(--ink-2);
   opacity: 0;
   transform: scale(0.4);
